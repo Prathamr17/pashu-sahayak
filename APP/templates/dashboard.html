@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ username }}'s Dashboard — Animal Health System</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+<body>
+
+  <!-- 🌞 / 🌙 Theme Toggle Button -->
+  <button id="theme-toggle" class="theme-btn" title="Toggle light/dark mode">🌞</button>
+
+  <main class="wrap">
+
+    <!-- 🧭 Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo">
+        <div>
+          <h1>Animal Health System</h1>
+          <p class="muted">Dashboard</p>
+        </div>
+      </div>
+
+      <!-- 👤 User Profile -->
+      <div class="profile-mini" id="profileMenuBtn">
+        <img src="{{ url_for('static', filename='images/farmer.jpg') }}" alt="User avatar" class="avatar">
+        <div class="profile-info">
+          <div id="displayName">Hi, {{ username }}</div>
+          {% if city %}
+          <div class="muted small" id="displayRole">City: {{ city }}</div>
+          {% else %}
+          <div class="muted small" id="displayRole">Role: Farmer</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- ⚙️ Profile Dropdown Menu -->
+      <div class="profile-menu hidden" id="profileMenu">
+        <ul>
+          <li id="menuProfile"><i class="fas fa-user"></i> 
+            <a href="/profile" >Profile</a></li>
+          <li id="menuChatbot"><i class="fas fa-robot"></i> 
+            <a href="{{ url_for('chatbot') }}" style="text-decoration:none;color:inherit;">Chatbot</a>
+          </li> 
+          <li id="menuManage"><i class="fas fa-paw"></i> 
+            <a href="#" onclick="window.location.href='/animal_mgmt'" style="text-decoration:none;color:inherit;">Animal Management</a>
+          </li>
+          <li id="menuDoctor"><i class="fas fa-stethoscope"></i> 
+            <a href="{{ url_for('vetfinder') }}" style="text-decoration:none;color:inherit;">Doctor Suggestion</a>
+          </li>
+          <li id="menuLogout">
+            <a id="menuLogout" href="{{ url_for('logout') }}" style="text-decoration:none;color:inherit;">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 👋 Personalized Welcome Section -->
+    <section class="welcome-section">
+      <h2>Welcome, {{ username }} </h2>
+      {% if city %}
+        <p class="muted">City: {{ city }}</p>
+      {% endif %}
+    </section>
+
+    <!-- 📊 Dashboard Cards -->
+    <section class="tiles">
+      <article class="tile tile-chat" id="openChatbot">
+        <img src="{{ url_for('static', filename='images/chatbot.png') }}" class="tile-icon" alt="Chatbot">
+        <h3>Chatbot</h3>
+        <p class="muted">Ask about animal health</p>
+        <a href="{{ url_for('chatbot') }}"><button class="btn-tile" data-action="chat">Open</button></a>
+      </article>
+
+      <article class="tile tile-manage" id="openManagement">
+        <img src="{{ url_for('static', filename='images/manage.png') }}" class="tile-icon" alt="Animal Management">
+        <h3>Animal Management</h3>
+        <p class="muted">Manage animals & records</p>
+        <a href="{{ url_for('animal_mgmt_page') }}"><button class="btn-tile" data-action="manage">Open</button></a>
+      </article>
+
+      <article class="tile tile-doctor" id="openDoctor">
+        <img src="{{ url_for('static', filename='images/doctor.png') }}" class="tile-icon" alt="Doctor Suggestion">
+        <h3>Doctor Suggestions</h3>
+        <p class="muted">Get veterinary advice</p>
+        <a href="{{ url_for('vetfinder') }}"><button class="btn-tile" data-action="doctor">Open</button></a>
+      </article>
+    </section>
+
+    <!-- 🕓 Quick Preview -->
+    <section class="quick-preview">
+      <div class="card">
+        <h4>Recent Activity</h4>
+        <ul id="recentList" class="recent-list">
+          <li class="muted">No activity yet — add animals</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Status</h4>
+        <div class="status-grid">
+          <div class="status-box">
+            <div class="big" id="totalAnimals">0</div>
+            <div class="muted">Total Animals</div>
+          </div>
+          <div class="status-box">
+            <div class="big" id="healthyCount">0</div>
+            <div class="muted">Healthy</div>
+          </div>
+          <div class="status-box">
+            <div class="big" id="needsVax">0</div>
+            <div class="muted">Needs Vaccine</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ⚡ JS -->
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

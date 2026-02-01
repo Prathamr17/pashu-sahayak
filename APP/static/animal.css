@@ -1,0 +1,115 @@
+/* animal.css — improved, colorful, animated */
+.animal-table-section{
+  background:var(--panel);
+  padding:20px;
+  border-radius:16px;
+  box-shadow:var(--tile-shadow);
+  animation:fadeInUp .6s ease;
+}
+
+.table-actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:10px;
+}
+
+.animal-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:15px;
+  overflow:hidden;
+}
+.animal-table th, .animal-table td{
+  padding:12px 10px;
+  text-align:center;
+}
+.animal-table thead{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+}
+.animal-table tbody tr{
+  background:var(--panel);
+  transition:background .3s, transform .3s;
+}
+.animal-table tbody tr:hover{
+  background:rgba(31,139,255,0.06);
+  transform:scale(1.01);
+}
+.animal-table img{
+  width:50px;
+  height:50px;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.badge{
+  padding:5px 10px;
+  border-radius:8px;
+  color:white;
+  font-size:13px;
+  text-transform:capitalize;
+  font-weight:500;
+}
+.badge.healthy{background:#34d28a;}
+.badge.sick{background:#ff5b5b;}
+.badge.vaccine{background:#fcbf49;}
+
+.actions-btn{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+.actions-btn button{
+  border:none;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  color:white;
+  font-size:13px;
+  transition:transform .25s;
+}
+.actions-btn button:hover{transform:translateY(-2px)}
+.btn-edit{background:#1f8bff;}
+.btn-delete{background:#ff5b5b;}
+
+/* modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,0.6);
+  z-index:999;
+}
+.modal.hidden{display:none;}
+.modal-content{
+  background:var(--panel);
+  border-radius:12px;
+  padding:24px;
+  width:340px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  animation:zoomIn .4s ease;
+}
+.modal-content h3{margin-top:0;}
+.modal-content form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.modal-actions{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+/* animation */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes zoomIn{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}

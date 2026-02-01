@@ -1,0 +1,26 @@
+chat-dashboard/
+│
+├── app.py                  # Main Flask app
+├── requirements.txt        # Python dependencies
+├── .env                    # Environment variables (MySQL creds, API keys)
+│
+├── templates/              # HTML templates
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── chat3.html          # Chatbot page with left history panel
+│   └── base.html           # Optional: base template with header/footer
+│
+├── static/                 # Static assets (CSS, JS, images)
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── chat.js        # JS for chat interactions, AJAX calls
+│   └── images/
+│       └── logo.png
+│
+├── src/                    # Optional: helper modules / custom Python code
+│   ├── helper.py           # download_hugging_face_embeddings etc.
+│   ├── prompt.py           # system prompts / LLM prompts
+│   └── llm_setup.py        # Setup for Pinecone/Google LLM (optional)
+│
+└── migrations/             # Optional: Alembic or DB migration scripts

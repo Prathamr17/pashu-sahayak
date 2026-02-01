@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Animal Management — Farmer Animal Health</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='animal.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <!-- <img class="logo" src="{{ url_for('static', filename='images/farmer.jpg') }}" alt="Logo"> -->
+      <div class="title-block">
+        <h1 class="app-title">Animal Management</h1>
+        <div class="app-sub">Manage your livestock records and health data</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="themeToggle" class="icon-btn">🌞</button>
+      <div class="profile-area" id="profileArea">
+        <img src="{{ url_for('static', filename='images/farmer.jpg') }}" alt="User" class="avatar" id="avatarBtn">
+        <div class="profile-menu hidden" id="profileMenu">
+          <div class="menu-header">
+            <img src="{{ url_for('static', filename='images/farmer.jpg') }}" alt="" class="avatar-sm">
+            <div>
+              <div id="pmName" class="pm-name">Farmer</div>
+              <div id="pmRole" class="pm-role">Role: Farmer</div>
+            </div>
+          </div>
+          <nav class="menu-list">
+            <button class="menu-item" onclick="window.location.href='/dashboard'">Dashboard</button>
+            <button class="menu-item" onclick="window.location.href='/animal_mgmt'">Animal Management</button>
+            <button class="menu-item" onclick="alert('Doctor suggestion coming soon!')">Doctor Suggestion</button>
+            <div class="menu-divider"></div>
+            <button class="menu-item danger" id="menuLogout" onclick="window.location.href='/logout'">Logout</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="hero">
+      <h2 class="hero-title">Livestock Overview</h2>
+      <p class="hero-sub">Keep track of your cattle, vaccination and health updates.</p>
+    </section>
+
+    <section class="animal-table-section">
+      <div class="table-actions">
+        <button id="addAnimalBtn" class="btn">➕ Add Animal</button>
+      </div>
+
+      <table class="animal-table" id="animalTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Age</th>
+            <th>Health</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="animalModal">
+    <div class="modal-content">
+      <h3>Add New Animal</h3>
+      <form id="animalForm">
+        <label>Photo</label>
+        <input type="file" id="aPhoto" accept="image/*">
+        <label>Name</label>
+        <input type="text" id="aName" required>
+        <label>Type</label>
+        <select id="aType">
+          <option>Cow</option>
+          <option>Goat</option>
+          <option>Buffalo</option>
+          <option>Sheep</option>
+        </select>
+        <label>Age (Years)</label>
+        <input type="number" id="aAge" min="0" required>
+        <label>Health Status</label>
+        <select id="aHealth">
+          <option>Healthy</option>
+          <option>Sick</option>
+          <option>Vaccination Due</option>
+        </select>
+        <div class="modal-actions">
+          <button type="submit" class="btn">Save</button>
+          <button type="button" id="cancelModal" class="btn ghost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='animal.js') }}"></script>
+
+
+</body>
+</html>

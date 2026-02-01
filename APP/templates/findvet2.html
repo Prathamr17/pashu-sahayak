@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vet Clinic Finder</title>
+<link href="{{ url_for('static', filename='findvet.css') }}" rel="stylesheet">
+<style>
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin: 10px; box-shadow: 2px 2px 8px #ccc; }
+  .card h3 { margin: 0; font-size: 1.2em; }
+  .card p { margin: 5px 0; }
+  .toggle-btn { margin: 5px; padding: 8px 12px; cursor: pointer; border-radius: 5px; border: 1px solid #666; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1> Find Veterinary Centers Nearby</h1>
+
+  <form method="POST">
+    <label for="city">Select City:</label>
+    <select id="city" name="city" required>
+      <option value="">-- Choose a City --</option>
+      {% for city in cities %}
+        <option value="{{ city }}" {% if request.form.city==city %}selected{% endif %}>{{ city }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit"> Search Clinics</button>
+  </form>
+
+  {% if results %}
+    {% if results.error %}
+      <p style="color:red;">{{ results.error }}</p>
+    {% else %}
+      <!-- Toggle buttons -->
+      <div>
+        <button class="toggle-btn" onclick="showSection('nearest')">Top 3 Nearest</button>
+        <button class="toggle-btn" onclick="showSection('top_ranked_ml')">Top 3 ML Recommended</button>
+        <button class="toggle-btn" onclick="showSection('all_centers')">All Clinics</button>
+      </div>
+
+      <!-- Cards Sections -->
+      <div id="nearest" class="section hidden">
+        <h2> Top 3 Nearest Clinics</h2>
+        {% for clinic in results.nearest %}
+          <div class="card">
+            <h3>{{ clinic.place_name }}</h3>
+            <p>{{ clinic.address1 }}</p>
+            <p>Popularity Score: {{ clinic.popularity_score|round(2) }}</p>
+            {% if clinic.location %}
+              <p><a href="{{ clinic.location }}" target="_blank">View on Map</a></p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div id="top_ranked_ml" class="section hidden">
+        <h2> Top 3 ML-Based Recommended Clinics</h2>
+        {% for clinic in results.top_ranked_ml %}
+          <div class="card">
+            <h3>{{ clinic.place_name }}</h3>
+            <p>{{ clinic.address1 }}</p>
+            <p>Predicted Score: {{ clinic.predicted_score|round(2) }}</p>
+            {% if clinic.location %}
+              <p><a href="{{ clinic.location }}" target="_blank">View on Map</a></p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div id="all_centers" class="section hidden">
+        <h2> All Clinics</h2>
+        {% for clinic in results.all_centers %}
+          <div class="card">
+            <h3>{{ clinic.place_name }}</h3>
+            <p>{{ clinic.address1 }}</p>
+            <p>Rating: {{ clinic.rating }}, Reviews: {{ clinic.review_count }}</p>
+            <p>Predicted Score: {{ clinic.predicted_score|round(2) }}</p>
+            {% if clinic.location %}
+              <p><a href="{{ clinic.location }}" target="_blank">View on Map</a></p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+<script>
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(sectionId).classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>

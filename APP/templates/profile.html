@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>User Profile — Animal Health System</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="profile-header">
+    <img id="profileAvatar" src="{{ url_for('static', filename='images/farmer.jpg') }}" alt="User Avatar" class="avatar">
+    <div class="profile-info">
+      <h2 id="profileName">Loading...</h2>
+      <p id="profileRole">Role: —</p>
+      <p id="profileEmail">Email: —</p>
+      <p>
+        <!-- <img id="profileAvatar" src="../images/user.jpg1.webp" alt="User Avatar" class="avatar"> -->
+
+        <!-- <div class="upload-section">
+            <label for="profilePicInput" class="upload-btn">Change Photo</label>
+            <input type="file" id="profilePicInput" accept="image/*" style="display:none;">
+            </div> -->
+      </p>
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <h3>Registration Information</h3>
+    <div class="profile-details">
+      <div>ID: <span id="profileID">—</span></div>
+      <div>Phone: <span id="profilePhone">—</span></div>
+      <div>Address: <span id="profileAddress">—</span></div>
+      <div>Joined: <span id="profileJoined">—</span></div>
+    </div>
+  </div>
+
+  <button class="btn-back" onclick="window.location.href='/dashboard'">← Back to Dashboard</button>
+</main>
+
+<script src="{{ url_for('static', filename='profile.js') }}"></script>
+</body>
+</html>
+
+

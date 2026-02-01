@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Farmer Animal Health</title>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css')}}" />
+  <script src="https://kit.fontawesome.com/64d58efce2.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <button id="theme-toggle" aria-label="toggle theme">🌞</button>
+
+  <div class="container">
+    <div class="left-panel">
+      <img src="images/logo.png" alt="Logo" class="logo" />
+      <h1>Farmer Animal Health</h1>
+      <p>Manage your animals’ health records with ease 🐄🐐⚕️</p>
+      <div class="animal-icons">
+        <img src="images/cow.png" alt="Cow">
+        <img src="images/goat.png" alt="Goat">
+        <img src="images/doctor.png" alt="Doctor">
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="tab-buttons" role="tablist">
+        <button id="loginTab" class="tab-btn" data-target="loginFormBox" role="tab" aria-selected="true">Login</button>
+        <button id="signupTab" class="tab-btn" data-target="signupFormBox" role="tab" aria-selected="false">Sign Up</button>
+        <div class="tab-indicator" aria-hidden="true"></div>
+      </div>
+
+      <!-- LOGIN BOX -->
+      <div id="loginFormBox" class="form-box">
+        <form id="loginForm">
+          <div class="input-box">
+            <input id="loginUsername" name="identifier" type="text" placeholder="Username or Email" required />
+            <i class="fas fa-user"></i>
+          </div>
+
+          <div class="input-box">
+            <input id="loginPass" name="password" id="loginPass" type="password" placeholder="Password" required />
+            <i class="fas fa-lock"></i>
+          </div>
+
+          <button type="submit" class="btn">Login</button>
+          <p id="loginMessage" class="form-message"></p>
+        </form>
+      </div>
+
+      <!-- SIGNUP BOX -->
+      <div id="signupFormBox" class="form-box" style="display:none;">
+        <form id="signupForm" enctype="multipart/form-data">
+          <div class="input-box">
+            <input name="username" type="text" placeholder="Username" required />
+            <i class="fas fa-user"></i>
+          </div>
+
+          <div class="input-box">
+            <input name="email" type="email" placeholder="Email" required />
+            <i class="fas fa-envelope"></i>
+          </div>
+
+          <div class="input-box">
+            <select name="role" required>
+              <option value="">Select Role</option>
+              <option value="farmer">Farmer</option>
+              <option value="doctor">Vet Doctor</option>
+              <option value="admin">Admin</option>
+            </select>
+            <i class="fas fa-users"></i>
+          </div>
+
+          <div class="input-box">
+            <input name="location" id="location" type="text" placeholder="Location" />
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+
+          <div class="input-box">
+            <input name="profile_pic" type="file" accept="image/*" />
+            <i class="fas fa-camera"></i>
+          </div>
+
+          <div class="input-box">
+            <input name="password" id="signupPass" type="password" placeholder="Password" required />
+            <i class="fas fa-lock"></i>
+          </div>
+
+          <div class="input-box">
+            <input name="confirm" id="confirmPass" type="password" placeholder="Confirm Password" required />
+            <i class="fas fa-lock"></i>
+          </div>
+
+          <button type="submit" class="btn">Sign Up</button>
+          <p id="signupMessage" class="form-message"></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* Fonts & Root */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --accent: #27ae60;
+  --accent2: #2bb673;
+  --muted: #6b7280;
+  --shadow: rgba(0,0,0,0.15);
+  --glass: rgba(255,255,255,0.9);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: var(--bg);
+  transition: background 0.3s;
+}
+
+/* Dark Mode */
+body.dark {
+  --bg: #0b0f14;
+  --card: rgba(20,20,30,0.9);
+  --accent: #3ea8ff;
+  --accent2: #34d28a;
+  --muted: #9aa4b2;
+}
+
+/* Wrapper */
+.wrap {
+  max-width: 1300px;
+  margin: 30px auto;
+  padding: 20px;
+  display: grid;
+  gap: 25px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px var(--shadow);
+  position: relative;
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Profile mini */
+.profile-mini {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(0,0,0,0.1);
+}
+
+/* Profile dropdown */
+.profile-menu {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 230px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 18px 45px var(--shadow);
+  overflow: hidden;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.profile-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-menu ul li {
+  padding: 12px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.profile-menu ul li:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Theme button */
+.theme-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: var(--card);
+  border: 0;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 10px 25px var(--shadow);
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Tiles (Cards) */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.tile {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.tile:hover {
+  transform: translateY(-10px) scale(1.03) rotate(-1deg);
+  box-shadow: 0 25px 55px var(--shadow);
+}
+
+.tile-icon {
+  width: 80px;
+  height: 80px;
+  transition: transform 0.4s;
+}
+
+.tile:hover .tile-icon {
+  transform: rotate(-15deg) scale(1.1);
+}
+
+.tile h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.tile p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Tile buttons */
+.btn-tile {
+  margin-top: auto;
+  padding: 10px 18px;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-tile:hover {
+  background: var(--accent2);
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+/* Quick Preview */
+.quick-preview {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 55px var(--shadow);
+}
+
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-list li {
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #f9fafc;
+  transition: all 0.3s ease;
+}
+
+.status-grid {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+}
+
+.status-box {
+  flex: 1;
+  text-align: center;
+  padding: 20px;
+  border-radius: 18px;
+  background: #f9fafc;
+  transition: all 0.3s ease;
+}
+
+.status-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px var(--shadow);
+}
+
+.big {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.recent-list img.small-thumb {
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+

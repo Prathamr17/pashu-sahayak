@@ -17,7 +17,8 @@ Pashu Sahayak is a triage and decision-support project. A veterinary professiona
 
 Architecture
 
-![Pashu Sahayak architecture diagram](docs/architecture.png)
+<p align="center"><img src="docs/architecture.png" alt="Pashu Sahayak architecture diagram" height="700"></p>
+
 
 The diagram shows how symptoms and retrieved context come together during generation. Redis is shown as an application dependency. The escalation branch represents the workflow outcome for a case flagged as high risk.
 Design Decisions
